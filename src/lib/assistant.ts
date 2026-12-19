@@ -13,7 +13,7 @@ export const intentSchema = z.object({
 });
 export type Intent = z.infer<typeof intentSchema>;
 export type CatalogProduct = z.infer<typeof catalogProduct>;
-export type Proposal = Intent & { items: (Intent['items'][number] & { name: string; category: string; price: number; stock: number })[]; total: number; customerName: string | null };
+export type Proposal = Omit<Intent, 'items'> & { items: (Intent['items'][number] & { name: string; category: string; price: number; stock: number })[]; total: number; customerName: string | null };
 export type Prepared = { message: string; proposal: Proposal | null; id: string | null };
 
 /** Resolve only registered IDs; totals and availability never come from the model. */
