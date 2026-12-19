@@ -2,6 +2,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import {
   Home,
+  Sparkles,
   Package,
   ShoppingCart,
   Tag,
@@ -39,6 +40,7 @@ type NavItem = {
 
 const NAV: NavItem[] = [
   { to: "/", label: "Início", Icon: Home },
+  { to: "/assistente", label: "Assistente IA", Icon: Sparkles },
   { to: "/produtos", label: "Produtos", Icon: Package },
   { to: "/catalogo", label: "Catálogo", Icon: Store },
   { to: "/compras", label: "Compras", Icon: ShoppingCart },

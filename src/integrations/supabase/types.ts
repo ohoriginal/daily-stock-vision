@@ -14,6 +14,31 @@ export type Database = {
   }
   public: {
     Tables: {
+      ai_actions: {
+        Row: {
+          created_at: string
+          id: string
+          proposal: NonNullable<Json>
+          result: Json | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          proposal: NonNullable<Json>
+          result?: Json | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          proposal?: NonNullable<Json>
+          result?: Json | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       app_state: {
         Row: {
           key: string
@@ -41,7 +66,8 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      confirm_ai_action: { Args: { action_id: string }; Returns: Json }
+      confirm_ai_stock_action: { Args: { action_id: string }; Returns: Json }
     }
     Enums: {
       [_ in never]: never

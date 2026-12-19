@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797681014136,
+      "tag": "0000_voice_action_confirmation",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797681050946,
+      "tag": "0001_voice_customer_service_actions",
+      "breakpoints": true
+    }
+  ]
+}

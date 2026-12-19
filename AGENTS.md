@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+## Voice assistant
+- Keep AI inference in authenticated server functions with the Lovable AI Gateway SDK; the assistant prepares proposals and confirmation uses the database transaction for account-scoped atomic, idempotent writes.
