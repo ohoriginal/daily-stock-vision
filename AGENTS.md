@@ -11,3 +11,7 @@
 
 ## Voice assistant
 - Keep AI inference in authenticated server functions with the Lovable AI Gateway SDK; the assistant prepares proposals and confirmation uses the database transaction for account-scoped atomic, idempotent writes.
+
+## Phone app
+- The Expo app in `expo/` reads and writes only through zod-declared operations in `src/routes/api/public/` and the generated `expo/lib/api.gen.ts`; installed builds depend on those schemas, so change them additively.
+- Phone sales and restock requests go through `confirmStockAction` (`src/lib/mobile-actions.server.ts`), which reuses the assistant's checked, idempotent database confirmation, so web and phone share one set of stock rules.

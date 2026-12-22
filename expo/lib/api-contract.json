@@ -1,0 +1,384 @@
+{
+  "apiVersion": 1,
+  "unknownEnumValue": "__unknown__",
+  "operations": [
+    {
+      "name": "addRestockItem",
+      "method": "POST",
+      "path": "/api/public/restock",
+      "file": "src/routes/api/public/restock.ts",
+      "summary": "Adds units of a product to the restock list without changing stock.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          },
+          "productId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "qty": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000
+          }
+        },
+        "required": [
+          "requestId",
+          "productId",
+          "qty"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "deleteAccount",
+      "method": "DELETE",
+      "path": "/api/public/account",
+      "file": "src/routes/api/public/account.ts",
+      "summary": "Permanently deletes the signed-in account and every record saved under it.",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getInventory",
+      "method": "GET",
+      "path": "/api/public/inventory",
+      "file": "src/routes/api/public/inventory.ts",
+      "summary": "Products, customers, restock list and the last week's sales of the signed-in account.",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "products": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "category": {
+                  "type": "string"
+                },
+                "price": {
+                  "type": "number"
+                },
+                "stock": {
+                  "type": "number"
+                },
+                "ideal": {
+                  "type": "number"
+                },
+                "alertPct": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "category",
+                "price",
+                "stock",
+                "ideal",
+                "alertPct"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "customers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "restock": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "productId": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "category": {
+                  "type": "string"
+                },
+                "qty": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "id",
+                "productId",
+                "name",
+                "category",
+                "qty"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "recentSales": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "date": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-]\\d{2}:\\d{2})))$"
+                },
+                "total": {
+                  "type": "number"
+                },
+                "payment": {
+                  "type": "string"
+                },
+                "customerName": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "qty": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "qty"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "date",
+                "total",
+                "payment",
+                "customerName",
+                "items"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "products",
+          "customers",
+          "restock",
+          "recentSales"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "registerSale",
+      "method": "POST",
+      "path": "/api/public/sales",
+      "file": "src/routes/api/public/sales.ts",
+      "summary": "Registers a sale: lowers stock and adds the sold items to the restock list, in one step.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          },
+          "items": {
+            "minItems": 1,
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "productId": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "qty": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100000
+                }
+              },
+              "required": [
+                "productId",
+                "qty"
+              ]
+            }
+          },
+          "payment": {
+            "type": "string",
+            "enum": [
+              "dinheiro",
+              "pix",
+              "credito",
+              "debito",
+              "outro"
+            ]
+          },
+          "customerId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "requestId",
+          "items",
+          "payment",
+          "customerId"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "saleId": {
+            "type": "string"
+          },
+          "total": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "saleId",
+          "total"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "removeRestockItem",
+      "method": "DELETE",
+      "path": "/api/public/restock/$id",
+      "file": "src/routes/api/public/restock.$id.ts",
+      "summary": "Removes one line from the restock list.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "sources": {
+    "expo/lib/lovable-api-version.ts": "sha256:bbc28bb4d07a1e7199dd69f190bbfaac8cdd318c897aebaf1647153f5536ce16",
+    "src/integrations/supabase/client.server.ts": "sha256:56ec7f9ac40ccdf96d8aba4f7fe33a586590ac63420b81e6cd5dc1e4777ee28e",
+    "src/lib/api-auth.server.ts": "sha256:d021271dc0a50f3a082f494753c2dd8256bb6a0cfd2b501dc6c5830a55d4ea14",
+    "src/lib/api-route.ts": "sha256:329612f84a59df70d8ffd91640bb35d99fb8adaab52d1a785ce5b2f804d4ad9c",
+    "src/lib/api-schemas/inventory.ts": "sha256:60e548f3037b943a5eb3436bc88cb42b5eff4693c8ce7ff7bc44e442f1a420d5",
+    "src/lib/mobile-actions.server.ts": "sha256:62b547843fc68c3429dd389f576b6d6000dec9a5274ac2fd4a7030b01de68bc2",
+    "src/lib/mobile-store.ts": "sha256:e9b5f7f367e691efc4c2bdff43d3703d6c9698eb63be1074258a1b897d466b69",
+    "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
+    "src/routes/api/public/account.ts": "sha256:e49d67f900c38284ecb1ff46634412801d83fa9f23dc8fda6da8138bf096d4fd",
+    "src/routes/api/public/inventory.ts": "sha256:e767de10ca2f3fa9fe5f8096c78cd362797528068660e3c94753068999fc3cf4",
+    "src/routes/api/public/restock.$id.ts": "sha256:31431627d17c4ea5e34f1a6985430c3e89493f7d6e88e1d4c014b299bcaf74b7",
+    "src/routes/api/public/restock.ts": "sha256:8afea4465e67943a90b8b50b508045e2104a9d8834f2dbb57ed74ad8718a6f8b",
+    "src/routes/api/public/sales.ts": "sha256:068203f2f207aea662a072989b0e883336479facdcaada24e7b51ce629bdb9c9",
+    "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b"
+  }
+}

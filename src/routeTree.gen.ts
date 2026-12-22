@@ -22,6 +22,12 @@ import { Route as PromocoesRouteImport } from './routes/promocoes'
 import { Route as RelatoriosRouteImport } from './routes/relatorios'
 import { Route as ServicosRouteImport } from './routes/servicos'
 import { Route as VendasRouteImport } from './routes/vendas'
+import { Route as ApiPublicAccountRouteImport } from './routes/api/public/account'
+import { Route as ApiPublicInventoryRouteImport } from './routes/api/public/inventory'
+import { Route as ApiPublicRestockRouteImport } from './routes/api/public/restock'
+import { Route as ApiPublicSalesRouteImport } from './routes/api/public/sales'
+import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
+import { Route as ApiPublicRestockIdRouteImport } from './routes/api/public/restock.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -88,6 +94,36 @@ const VendasRoute = VendasRouteImport.update({
   path: '/vendas',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAccountRoute = ApiPublicAccountRouteImport.update({
+  id: '/api/public/account',
+  path: '/api/public/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicInventoryRoute = ApiPublicInventoryRouteImport.update({
+  id: '/api/public/inventory',
+  path: '/api/public/inventory',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicRestockRoute = ApiPublicRestockRouteImport.update({
+  id: '/api/public/restock',
+  path: '/api/public/restock',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicSalesRoute = ApiPublicSalesRouteImport.update({
+  id: '/api/public/sales',
+  path: '/api/public/sales',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
+  id: '/api/public/version',
+  path: '/api/public/version',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicRestockIdRoute = ApiPublicRestockIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicRestockRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -103,6 +139,12 @@ export interface FileRoutesByFullPath {
   '/relatorios': typeof RelatoriosRoute
   '/servicos': typeof ServicosRoute
   '/vendas': typeof VendasRoute
+  '/api/public/account': typeof ApiPublicAccountRoute
+  '/api/public/inventory': typeof ApiPublicInventoryRoute
+  '/api/public/restock': typeof ApiPublicRestockRouteWithChildren
+  '/api/public/sales': typeof ApiPublicSalesRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/restock/$id': typeof ApiPublicRestockIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -118,6 +160,12 @@ export interface FileRoutesByTo {
   '/relatorios': typeof RelatoriosRoute
   '/servicos': typeof ServicosRoute
   '/vendas': typeof VendasRoute
+  '/api/public/account': typeof ApiPublicAccountRoute
+  '/api/public/inventory': typeof ApiPublicInventoryRoute
+  '/api/public/restock': typeof ApiPublicRestockRouteWithChildren
+  '/api/public/sales': typeof ApiPublicSalesRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/restock/$id': typeof ApiPublicRestockIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -134,6 +182,12 @@ export interface FileRoutesById {
   '/relatorios': typeof RelatoriosRoute
   '/servicos': typeof ServicosRoute
   '/vendas': typeof VendasRoute
+  '/api/public/account': typeof ApiPublicAccountRoute
+  '/api/public/inventory': typeof ApiPublicInventoryRoute
+  '/api/public/restock': typeof ApiPublicRestockRouteWithChildren
+  '/api/public/sales': typeof ApiPublicSalesRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/restock/$id': typeof ApiPublicRestockIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -151,6 +205,12 @@ export interface FileRouteTypes {
     | '/relatorios'
     | '/servicos'
     | '/vendas'
+    | '/api/public/account'
+    | '/api/public/inventory'
+    | '/api/public/restock'
+    | '/api/public/sales'
+    | '/api/public/version'
+    | '/api/public/restock/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -166,6 +226,12 @@ export interface FileRouteTypes {
     | '/relatorios'
     | '/servicos'
     | '/vendas'
+    | '/api/public/account'
+    | '/api/public/inventory'
+    | '/api/public/restock'
+    | '/api/public/sales'
+    | '/api/public/version'
+    | '/api/public/restock/$id'
   id:
     | '__root__'
     | '/'
@@ -181,6 +247,12 @@ export interface FileRouteTypes {
     | '/relatorios'
     | '/servicos'
     | '/vendas'
+    | '/api/public/account'
+    | '/api/public/inventory'
+    | '/api/public/restock'
+    | '/api/public/sales'
+    | '/api/public/version'
+    | '/api/public/restock/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -197,6 +269,11 @@ export interface RootRouteChildren {
   RelatoriosRoute: typeof RelatoriosRoute
   ServicosRoute: typeof ServicosRoute
   VendasRoute: typeof VendasRoute
+  ApiPublicAccountRoute: typeof ApiPublicAccountRoute
+  ApiPublicInventoryRoute: typeof ApiPublicInventoryRoute
+  ApiPublicRestockRoute: typeof ApiPublicRestockRouteWithChildren
+  ApiPublicSalesRoute: typeof ApiPublicSalesRoute
+  ApiPublicVersionRoute: typeof ApiPublicVersionRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -292,8 +369,61 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VendasRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/account': {
+      id: '/api/public/account'
+      path: '/api/public/account'
+      fullPath: '/api/public/account'
+      preLoaderRoute: typeof ApiPublicAccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/inventory': {
+      id: '/api/public/inventory'
+      path: '/api/public/inventory'
+      fullPath: '/api/public/inventory'
+      preLoaderRoute: typeof ApiPublicInventoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/restock': {
+      id: '/api/public/restock'
+      path: '/api/public/restock'
+      fullPath: '/api/public/restock'
+      preLoaderRoute: typeof ApiPublicRestockRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/sales': {
+      id: '/api/public/sales'
+      path: '/api/public/sales'
+      fullPath: '/api/public/sales'
+      preLoaderRoute: typeof ApiPublicSalesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/version': {
+      id: '/api/public/version'
+      path: '/api/public/version'
+      fullPath: '/api/public/version'
+      preLoaderRoute: typeof ApiPublicVersionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/restock/$id': {
+      id: '/api/public/restock/$id'
+      path: '/$id'
+      fullPath: '/api/public/restock/$id'
+      preLoaderRoute: typeof ApiPublicRestockIdRouteImport
+      parentRoute: typeof ApiPublicRestockRoute
+    }
   }
 }
+
+interface ApiPublicRestockRouteChildren {
+  ApiPublicRestockIdRoute: typeof ApiPublicRestockIdRoute
+}
+
+const ApiPublicRestockRouteChildren: ApiPublicRestockRouteChildren = {
+  ApiPublicRestockIdRoute: ApiPublicRestockIdRoute,
+}
+
+const ApiPublicRestockRouteWithChildren =
+  ApiPublicRestockRoute._addFileChildren(ApiPublicRestockRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -309,6 +439,11 @@ const rootRouteChildren: RootRouteChildren = {
   RelatoriosRoute: RelatoriosRoute,
   ServicosRoute: ServicosRoute,
   VendasRoute: VendasRoute,
+  ApiPublicAccountRoute: ApiPublicAccountRoute,
+  ApiPublicInventoryRoute: ApiPublicInventoryRoute,
+  ApiPublicRestockRoute: ApiPublicRestockRouteWithChildren,
+  ApiPublicSalesRoute: ApiPublicSalesRoute,
+  ApiPublicVersionRoute: ApiPublicVersionRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -15,6 +15,13 @@
       "when": 1797681050946,
       "tag": "0001_voice_customer_service_actions",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797971621498,
+      "tag": "0002_mobile_sale_note",
+      "breakpoints": true
     }
   ]
 }

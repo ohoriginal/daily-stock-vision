@@ -4,7 +4,6 @@ import { AppShell, PageHeader } from "@/components/AppShell";
 import { pageHead } from "@/lib/seo";
 import { useSales, usePurchases, useConfig } from "@/lib/storage";
 import { brl, fmtDate } from "@/lib/format";
-import { exportDetailedPdf, exportCsvXlsx, exportLivroCaixa } from "@/lib/reports";
 import { FileText, Sheet, BookOpen } from "lucide-react";
 import { toast } from "sonner";
 
@@ -31,6 +30,7 @@ function Relatorios() {
   const [from, setFrom] = useState(firstDayOfMonth());
   const [to, setTo] = useState(today());
   const [format, setFormat] = useState<"pdf" | "csv" | "livro">("pdf");
+  const [downloading, setDownloading] = useState(false);
 
   const period = { from, to };
 
@@ -45,8 +45,15 @@ function Relatorios() {
   const pag = c.reduce((a, b) => a + b.total, 0);
   const imp = fat * ((config.taxRatePct || 0) / 100);
 
-  const download = () => {
+  const download = async () => {
+    if (downloading) return;
+    if (!from || !to || from > to) {
+      toast.error("Informe um período válido: a data inicial deve ser anterior ou igual à final.");
+      return;
+    }
+    setDownloading(true);
     try {
+      const { exportDetailedPdf, exportCsvXlsx, exportLivroCaixa } = await import("@/lib/reports");
       if (format === "pdf") exportDetailedPdf(sales, purchases, config, period);
       else if (format === "csv") exportCsvXlsx(sales, purchases, config, period);
       else exportLivroCaixa(sales, purchases, config, period);
@@ -54,6 +61,8 @@ function Relatorios() {
     } catch (e) {
       console.error(e);
       toast.error("Erro ao gerar relatório");
+    } finally {
+      setDownloading(false);
     }
   };
 
@@ -111,9 +120,10 @@ function Relatorios() {
         </div>
         <button
           onClick={download}
+          disabled={downloading}
           className="mt-4 w-full rounded-xl bg-primary py-3 text-sm font-bold text-primary-foreground hover:opacity-90"
         >
-          Baixar relatório · {fmtDate(from)} a {fmtDate(to)}
+          {downloading ? "Gerando relatório…" : `Baixar relatório · ${fmtDate(from)} a ${fmtDate(to)}`}
         </button>
         <p className="mt-2 text-center text-[11px] text-muted-foreground">
           Configure CNPJ, nome do negócio e alíquota estimada em <b>Config</b>.

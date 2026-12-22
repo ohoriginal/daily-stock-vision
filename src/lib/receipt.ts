@@ -1,5 +1,3 @@
-import { jsPDF } from "jspdf";
-import html2canvas from "html2canvas";
 import type { Sale, BusinessConfig } from "./storage";
 import { brlRaw as brl, fmtDateTime } from "./format";
 
@@ -46,6 +44,7 @@ export function receiptSummaryText(sale: Sale, cfg: BusinessConfig) {
 }
 
 async function nodeToPng(node: HTMLElement): Promise<Blob> {
+  const { default: html2canvas } = await import("html2canvas");
   const canvas = await html2canvas(node, {
     backgroundColor: "#ffffff",
     scale: 2,
@@ -63,7 +62,8 @@ export async function receiptPngBlob(node: HTMLElement) {
   return nodeToPng(node);
 }
 
-export function receiptPdfBlob(sale: Sale, cfg: BusinessConfig): Blob {
+export async function receiptPdfBlob(sale: Sale, cfg: BusinessConfig): Promise<Blob> {
+  const { jsPDF } = await import("jspdf");
   const doc = new jsPDF({ unit: "mm", format: [80, 200] });
   let y = 8;
   const cx = 40;
@@ -152,7 +152,7 @@ export async function shareOrDownload(
       });
       return "shared";
     } catch (e) {
-      // user cancel or fail — fall through
+      if (e instanceof DOMException && e.name === "AbortError") return "cancelled";
     }
   }
   // fallback: download + open wa.me
@@ -160,8 +160,10 @@ export async function shareOrDownload(
   const a = document.createElement("a");
   a.href = url;
   a.download = file.name;
+  document.body.appendChild(a);
   a.click();
-  URL.revokeObjectURL(url);
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30_000);
   const wa = `https://wa.me/${(phone || "").replace(/\D/g, "")}?text=${encodeURIComponent(fallbackText)}`;
   window.open(wa, "_blank");
   return "downloaded";

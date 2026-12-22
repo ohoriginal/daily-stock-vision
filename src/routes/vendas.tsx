@@ -423,7 +423,7 @@ function ReceiptModal({ sale, onClose, phone }: { sale: Sale; onClose: () => voi
   const sharePdf = async () => {
     setBusy(true);
     try {
-      const blob = receiptPdfBlob(sale, config);
+      const blob = await receiptPdfBlob(sale, config);
       const file = new File([blob], `recibo-${sale.id}.pdf`, { type: "application/pdf" });
       await shareOrDownload(file, text, phone);
     } catch {
