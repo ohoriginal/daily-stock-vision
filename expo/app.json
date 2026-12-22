@@ -32,7 +32,8 @@
       "expo-secure-store"
     ],
     "android": {
-      "package": "app.inventorybuddy.n42srp"
+      "package": "app.inventorybuddy.n42srp",
+      "versionCode": 2
     }
   }
 }
