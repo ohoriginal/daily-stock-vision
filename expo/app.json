@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Inventory Buddy",
+    "slug": "p4acb8931f18b43df82fc80e81e63f941",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "scheme": "p4acb8931f18b43df82fc80e81e63f941",
+    "platforms": ["ios", "android", "web"],
+    "ios": {
+      "supportsTablet": false,
+      "requireFullScreen": true,
+      "bundleIdentifier": "app.inventorybuddy.n42srp"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "./plugins/lovable-android-min-sdk",
+      "expo-router",
+      "expo-asset",
+      "expo-status-bar",
+      "expo-web-browser",
+      "expo-image",
+      "expo-font"
+    ],
+    "android": {
+      "package": "app.inventorybuddy.n42srp"
+    }
+  }
+}
